@@ -3344,7 +3344,7 @@ body .frave-credit-container a,
 /* Song Artists Layout */
 .credit-song-artists-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.88fr) minmax(0, 1.88fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2.77fr) minmax(0, 1fr);
     gap: clamp(18px, 2.2vw, 24px);
 }
 
@@ -3394,10 +3394,19 @@ body .frave-credit-container a,
     box-shadow: 0 0 10px rgba(168, 85, 247, 0.78);
 }
 
+.artist-dot.dot-amber {
+    background: #F59E0B;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.78);
+}
+
 .credit-song-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+}
+
+.credit-song-row.is-triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .credit-song-row.is-single {
@@ -3665,11 +3674,21 @@ body .frave-credit-container a,
     .credit-song-artists-grid {
         grid-template-columns: 1fr;
     }
+    .credit-song-row.is-triple {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .credit-song-row.is-single {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .credit-member-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .credit-song-row.is-triple,
+    .credit-song-row.is-single {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

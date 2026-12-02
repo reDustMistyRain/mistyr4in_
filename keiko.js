@@ -7,7 +7,7 @@
 (function (global) {
     'use strict';
 
-    const KEIKO_VERSION = '20261122_v8';
+    const KEIKO_VERSION = '20261202_v1';
     const ASSET_BASE = './assets/frave/keiko/';
 
     const ALL_ASSETS = [
@@ -188,6 +188,9 @@
         const prefersReducedMotion = typeof window.matchMedia === 'function'
             ? window.matchMedia('(prefers-reduced-motion: reduce)')
             : null;
+        const canMouseHover = typeof window.matchMedia === 'function'
+            ? window.matchMedia('(hover: hover) and (pointer: fine)')
+            : null;
 
         function resetParallax() {
             if (parallaxRafId !== null) {
@@ -202,6 +205,7 @@
             parallaxRafId = null;
             if (!isRigInView || !rig.isConnected || isSleeping) return;
             if (prefersReducedMotion && prefersReducedMotion.matches) return;
+            if (canMouseHover && !canMouseHover.matches) return;
             const rect = rig.getBoundingClientRect();
             if (rect.width <= 0 || rect.height <= 0) return;
 
@@ -743,7 +747,8 @@
         });
 
         window.addEventListener('pointermove', (e) => {
-            if (e.pointerType && e.pointerType !== 'mouse') return;
+            if (canMouseHover && !canMouseHover.matches) return;
+            if (e.pointerType !== 'mouse') return;
             if (!isRigInView || isSleeping) return;
             lastPointerX = e.clientX;
             lastPointerY = e.clientY;

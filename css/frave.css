@@ -1946,7 +1946,7 @@
 
 .track-gallery {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(18px, 2.5vw, 26px);
     margin-top: clamp(20px, 3vh, 32px);
 }
@@ -1961,6 +1961,7 @@ a.track-item {
     flex-direction: column;
     gap: 12px;
     position: relative;
+    min-width: 0;
     cursor: pointer;
     user-select: none;
     text-decoration: none;
@@ -1981,6 +1982,7 @@ a.track-item:hover {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 4px;
     overflow: hidden;
     background-color: #101018;
@@ -2038,7 +2040,7 @@ a.track-item:hover {
 
 .track-title {
     font-family: 'IBM Plex Mono', 'Noto Sans TC', sans-serif;
-    font-size: 1rem;
+    font-size: clamp(0.84rem, 0.98vw, 0.88rem);
     font-weight: 700;
     color: #ffffff;
     line-height: 1.35;
@@ -2074,6 +2076,145 @@ a.track-item:hover {
     letter-spacing: 0.03em;
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+.track-lv.is-special {
+    color: #FF4D64;
+    font-weight: 700;
+}
+
+.track-origin-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 4;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(10, 11, 19, 0.88);
+    border: 1px solid var(--pack-accent, #FF75AC);
+    color: var(--pack-accent, #FF75AC);
+    font-family: 'IBM Plex Mono', 'Noto Sans TC', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.track-item.is-unlinked {
+    cursor: default;
+}
+
+.track-pack-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4.5vh, 44px);
+    margin-top: clamp(20px, 3vh, 32px);
+}
+
+.track-pack-group {
+    --pack-accent: #00F0FF;
+    --pack-accent-bg: rgba(0, 240, 255, 0.1);
+}
+
+.track-pack-group.pack-shironeri {
+    --pack-accent: #EBF0FF;
+    --pack-accent-bg: rgba(235, 240, 255, 0.12);
+}
+
+.track-pack-group.pack-usubeni {
+    --pack-accent: #FF75AC;
+    --pack-accent-bg: rgba(255, 117, 172, 0.12);
+}
+
+.track-pack-group.pack-ruri {
+    --pack-accent: #38BDF8;
+    --pack-accent-bg: rgba(56, 189, 248, 0.12);
+}
+
+.track-pack-group.pack-entan {
+    --pack-accent: #FF4D64;
+    --pack-accent-bg: rgba(255, 77, 100, 0.12);
+}
+
+.track-pack-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(13, 14, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--pack-accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+.track-pack-head-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.track-pack-cover {
+    width: 52px;
+    height: 52px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+    display: block;
+}
+
+.track-pack-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.track-pack-sector {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--pack-accent);
+}
+
+.track-pack-name {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.track-pack-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--pack-accent);
+    background: var(--pack-accent-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.track-pack-group .track-gallery {
+    margin-top: 16px;
+}
+
+.track-pack-group .track-item:hover,
+.track-pack-group a.track-item:hover {
+    border-color: var(--pack-accent);
 }
 
 /* ==========================================================================
@@ -2770,7 +2911,7 @@ html.is-frave-landing .global-back-btn:hover {
         grid-template-columns: 1fr;
     }
     .track-gallery {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2849,8 +2990,22 @@ html.is-frave-landing .global-back-btn:hover {
         width: 100%;
     }
     .track-gallery {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+    }
+    .track-pack-header {
+        padding: 10px 12px;
+    }
+    .track-pack-cover {
+        width: 44px;
+        height: 44px;
+    }
+    .track-pack-name {
+        font-size: 1.02rem;
+    }
+    .track-pack-count {
+        font-size: 0.68rem;
+        padding: 3px 8px;
     }
     .contact-action-banner {
         flex-direction: column;
@@ -2913,7 +3068,7 @@ html.is-frave-landing .global-back-btn:hover {
         width: calc(100% - var(--mobile-gutter, 16px) * 2);
     }
     .track-gallery {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 12px;
     }
 }
@@ -3360,21 +3515,37 @@ body .frave-credit-container a,
 /* Song Artists Layout */
 .credit-song-artists-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2.77fr) minmax(0, 1fr);
-    gap: clamp(18px, 2.2vw, 24px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.79fr) minmax(0, 1fr);
+    gap: 18px;
 }
 
 .credit-song-artist-block {
     background: rgba(13, 14, 22, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
-    padding: clamp(18px, 2.4vw, 24px);
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     touch-action: pan-y;
+}
+
+.credit-song-artist-block.is-quad-artist {
+    grid-column: 1 / -1;
+}
+
+.credit-song-artist-block.is-triple-artist {
+    grid-column: 1 / 3;
+}
+
+.credit-song-artist-block.is-single-right {
+    grid-column: 3 / 4;
+}
+
+.credit-song-artist-block.is-single-left {
+    grid-column: 1 / 2;
 }
 
 .credit-song-artist-header {
@@ -3388,6 +3559,7 @@ body .frave-credit-container a,
 .credit-song-artist-header h3 {
     font-size: 1.1rem;
     font-weight: 700;
+    line-height: 1.4;
     color: #ffffff;
     margin: 0;
 }
@@ -3421,6 +3593,11 @@ body .frave-credit-container a,
     gap: 14px;
 }
 
+.credit-song-row.is-quad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .credit-song-row.is-triple {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -3449,6 +3626,7 @@ body .frave-credit-container a,
     padding: 10px 12px;
     font-size: 0.88rem;
     font-weight: 600;
+    line-height: 1.4;
     color: #e2e8f0;
     text-align: center;
     white-space: nowrap;
@@ -3688,13 +3866,24 @@ body .frave-credit-container a,
 
 @media (max-width: 960px) {
     .credit-song-artists-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
+    .credit-song-artist-block.is-quad-artist,
+    .credit-song-artist-block.is-triple-artist {
+        grid-column: 1 / -1;
+    }
+    .credit-song-artist-block.is-single-right,
+    .credit-song-artist-block.is-single-left {
+        grid-column: auto;
+    }
+    .credit-song-row.is-quad,
     .credit-song-row.is-triple {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
     .credit-song-row.is-single {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
     .credit-member-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3702,9 +3891,16 @@ body .frave-credit-container a,
 }
 
 @media (max-width: 600px) {
+    .credit-song-artist-block {
+        padding: 14px;
+    }
     .credit-song-row.is-triple,
-    .credit-song-row.is-single {
+    .credit-song-row.is-quad {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .credit-song-row.is-single {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -3736,6 +3932,9 @@ body .frave-credit-container a,
 @media (max-width: 480px) {
     .credit-topbar {
         margin-bottom: 24px;
+    }
+    .credit-song-artists-grid {
+        gap: 12px;
     }
     .credit-song-row {
         gap: 10px;
